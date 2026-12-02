@@ -1,6 +1,6 @@
 ---
 id: 004
-title: MOTEL
+title: Motel
 system: Irreality
 format: Ваншот
 price: платно
