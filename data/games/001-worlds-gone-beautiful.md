@@ -2,7 +2,7 @@
 id: 001
 title: И мир оделся в красоту
 system: Irreality
-format: трипл-шот
+format: Триплшот
 price: платно
 players: 1-3 игроков
 duration: 2-4 сессии

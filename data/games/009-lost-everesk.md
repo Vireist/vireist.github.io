@@ -2,7 +2,7 @@
 id: 009
 title: Экспедиция в Потерянный Эвереск
 system: D&D 5e
-format: кампания
+format: Кампания
 price: платно
 players: 4 игрока
 duration: 10-12 сессий

@@ -2,7 +2,7 @@
 id: 004
 title: MOTEL
 system: Irreality
-format: ваншот
+format: Ваншот
 price: платно
 players: 3-4 игроков
 duration: 5-7 часов

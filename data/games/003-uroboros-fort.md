@@ -2,7 +2,7 @@
 id: 003
 title: Уроборос | Мародёрство в форте Валтари
 system: D&D 5e
-format: ваншот
+format: Ваншот
 price: платно
 players: 2-4 игроков
 duration: 6-8 часов

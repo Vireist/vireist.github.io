@@ -2,7 +2,7 @@
 id: 007
 title: Уроборос | Слепой контракт
 system: D&D 5e
-format: ваншот
+format: Ваншот
 price: платно
 players: 2-4 игроков
 duration: 4-5 часов

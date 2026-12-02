@@ -2,7 +2,7 @@
 id: 008
 title: Синдром Лазаря | Полураспад
 system: Полифония
-format: ваншот
+format: Ваншот
 price: платно
 players: 4 игрока
 duration: 3-5 часов
