@@ -8,14 +8,22 @@ const getJSON = async p => { const r = await fetch(p); if (!r.ok) throw new Erro
 const getText = async p => { const r = await fetch(p); if (!r.ok) throw new Error(p + ' → ' + r.status); return r.text(); };
 
 /* ============ МАЛЫЙ MARKDOWN ============ */
-function mdToHtml(src){
+function mdToHtml(src, opts={}){
+    const breaks = opts.breaks || false;
+    const joiner = breaks ? '<br>' : ' ';
     const inline = t => esc(t)
         .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
         .replace(/\*([^*]+)\*/g,'<em>$1</em>')
         .replace(/`([^`]+)`/g,'<code>$1</code>')
         .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
     let html='', list=false, para=[];
-    const flushP=()=>{ if(para.length){ html+='<p>'+inline(para.join(' '))+'</p>'; para=[]; } };
+    const flushP=()=>{
+        if(para.length){
+            const parts = para.map(t => inline(t));
+            html += '<p>' + parts.join(breaks ? '<br>' : ' ') + '</p>';
+            para = [];
+        }
+    };
     const flushL=()=>{ if(list){ html+='</ul>'; list=false; } };
     for (const raw of String(src).replace(/\r/g,'').split('\n')){
         const t=raw.trim(); let m;
@@ -417,10 +425,10 @@ function renderReviews(){
     $('#reviews-list').innerHTML = slice.map((r,i)=>`
         <figure class="rev-card" style="--rot:${i%2 ? '1.3deg' : '-1.6deg'}">
           ${r.meta.reply ? `<span class="rev-flag">ответ мастера</span>` : ''}
-          ${mdToHtml(r.body)}
+          ${mdToHtml(r.body, {breaks: true})}
           ${r.meta.reply ? `<div class="rev-reply"><span class="rev-reply-label">/// ${esc(r.meta.replyLabel||'ответ мастера')}</span><p>${esc(r.meta.reply)}</p></div>` : ''}
           <figcaption><span class="rev-name">${esc(r.meta.name||'Аноним')}</span>
-          <span class="rev-game">${esc(reviewGameLabel(resolveReviewGame(r.meta)))}</span></figcaption>
+          <span class="rev-game" title="${esc(reviewGameLabel(resolveReviewGame(r.meta)))}">${esc(reviewGameLabel(resolveReviewGame(r.meta)))}</span></figcaption>
         </figure>`).join('');
 
     $('#reviews-count').textContent = total ? `показано ${shown} из ${total}` : '';
@@ -511,10 +519,10 @@ function renderGame(id){
       <div class="rev-grid">${rel.map((r,i)=>`
         <figure class="rev-card" style="--rot:${i%2 ? '1.3deg' : '-1.6deg'}">
           ${r.meta.reply ? `<span class="rev-flag">ответ мастера</span>` : ''}
-          ${mdToHtml(r.body)}
+          ${mdToHtml(r.body, {breaks: true})}
           ${r.meta.reply ? `<div class="rev-reply"><span class="rev-reply-label">/// ${esc(r.meta.replyLabel||'ответ мастера')}</span><p>${esc(r.meta.reply)}</p></div>` : ''}
           <figcaption><span class="rev-name">${esc(r.meta.name||'Аноним')}</span>
-          <span class="rev-game">${esc(reviewGameLabel(resolveReviewGame(r.meta)))}</span></figcaption>
+          <span class="rev-game" title="${esc(reviewGameLabel(resolveReviewGame(r.meta)))}">${esc(reviewGameLabel(resolveReviewGame(r.meta)))}</span></figcaption>
         </figure>`).join('')}
       </div>
       ${relMore>0 ? `<a class="btn ghost doc-reviews-more" href="#/" data-section="reviews">Ещё ${relMore} показаний — в общем архиве</a>` : ''}
